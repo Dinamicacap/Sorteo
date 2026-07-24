@@ -1,0 +1,202 @@
+@model SistemaRifa.Models.AdminViewModel
+
+@{
+    ViewData["Title"] = "Reservas";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="row">
+
+        <div class="col-lg-3 col-xl-2">
+
+            <partial name="_AdminMenu" />
+
+        </div>
+
+        <div class="col-lg-9 col-xl-10">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h2>Administración de Reservas</h2>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+
+                        <a asp-action="ExportarExcel"
+                           class="btn btn-success">
+
+                            📥 Exportar Excel
+
+                        </a>
+
+                    </div>
+
+                    <form method="get"
+                          asp-action="Reservas"
+                          class="row mb-4">
+
+                        <div class="col-md-6">
+
+                            <input
+                                type="text"
+                                name="buscar"
+                                value="@ViewBag.Buscar"
+                                class="form-control"
+                                placeholder="Buscar por número, nombre o celular..." />
+
+                        </div>
+
+                        <div class="col-md-2">
+
+                            <button class="btn btn-primary w-100">
+
+                                Buscar
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+
+                                <th>Número</th>
+                                <th>Estado</th>
+                                <th>Cliente</th>
+                                <th>Celular</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        @if (Model.Reservas.Any())
+                        {
+                            @foreach (var reserva in Model.Reservas.OrderBy(r => r.Numero))
+                            {
+                                <tr>
+
+                                    <td><strong>@reserva.Numero</strong></td>
+
+                                    <td>
+
+                                        @if (reserva.Vendido)
+                                        {
+                                            <span class="badge bg-danger">
+
+                                                VENDIDO
+
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+
+                                                RESERVADO
+
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>@reserva.Nombre</td>
+
+                                    <td>@reserva.Celular</td>
+
+                                    <td>
+
+                                        @reserva.FechaReserva.ToString("dd/MM/yyyy HH:mm")
+
+                                    </td>
+
+                                    <td>
+
+                                        @if (!reserva.Vendido)
+                                        {
+                                            <div class="d-flex gap-2">
+
+                                                <form asp-action="MarcarComoVendido" method="post">
+
+                                                    <input type="hidden"
+                                                           name="numero"
+                                                           value="@reserva.Numero" />
+
+                                                    <button class="btn btn-success btn-sm">
+
+                                                        ✔ Vender
+
+                                                    </button>
+
+                                                </form>
+
+                                                <form asp-action="Liberar"
+                                                      method="post"
+                                                      onsubmit="return confirm('¿Liberar este número?');">
+
+                                                    <input type="hidden"
+                                                           name="numero"
+                                                           value="@reserva.Numero" />
+
+                                                    <button class="btn btn-danger btn-sm">
+
+                                                        🔓 Liberar
+
+                                                    </button>
+
+                                                </form>
+
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-success fw-bold">
+
+                                                ✔ Venta confirmada
+
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+
+                                <td colspan="6" class="text-center">
+
+                                    No existen reservas.
+
+                                </td>
+
+                            </tr>
+                        }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

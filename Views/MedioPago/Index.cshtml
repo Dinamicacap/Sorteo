@@ -1,0 +1,104 @@
+@model List<SistemaRifa.Models.MedioPago>
+
+@{
+    ViewData["Title"] = "Medios de Pago";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="row">
+
+        <div class="col-lg-3 col-xl-2">
+            <partial name="_AdminMenu" />
+        </div>
+
+        <div class="col-lg-9 col-xl-10">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white d-flex justify-content-between">
+
+                    <h3>💳 Medios de Pago</h3>
+
+                    <a asp-action="Crear"
+                       class="btn btn-light">
+
+                        ➕ Agregar
+
+                    </a>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Tipo</th>
+
+                                <th>Nombre</th>
+
+                                <th>Número</th>
+
+                                <th>Titular</th>
+
+                                <th width="180">Acciones</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>@item.Tipo</td>
+
+                                <td>@item.Nombre</td>
+
+                                <td>@item.Numero</td>
+
+                                <td>@item.Titular</td>
+
+                                <td>
+
+                                    <a asp-action="Editar"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-warning btn-sm">
+
+                                        ✏ Editar
+
+                                    </a>
+
+                                    <a asp-action="Eliminar"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('¿Eliminar este medio de pago?');">
+
+                                        🗑 Eliminar
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

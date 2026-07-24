@@ -1,0 +1,160 @@
+@model SistemaRifa.Models.MensajeWhatsapp
+
+@{
+    ViewData["Title"] = "Mensaje WhatsApp";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="row">
+
+        <div class="col-lg-3 col-xl-2">
+
+            <partial name="_AdminMenu" />
+
+        </div>
+
+        <div class="col-lg-9 col-xl-10">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+
+                    <h2>📱 Configuración Mensaje WhatsApp</h2>
+
+                </div>
+
+                <div class="card-body">
+
+                    @if (TempData["Mensaje"] != null)
+                    {
+                        <div class="alert alert-success">
+
+                            @TempData["Mensaje"]
+
+                        </div>
+                    }
+
+                    <form asp-action="Guardar" method="post">
+
+                        <input asp-for="Id" type="hidden" />
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                Mensaje
+
+                            </label>
+
+                            <textarea asp-for="Mensaje"
+                                      class="form-control"
+                                      rows="10"></textarea>
+
+                            <small class="text-muted">
+
+                                Puede usar los textos:
+                                <strong>{NUMEROS}</strong> y
+                                <strong>{TOTAL}</strong>
+
+                            </small>
+
+                        </div>
+
+                        <hr />
+
+                        <h4>Nequi</h4>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <label>Número</label>
+
+                                <input asp-for="Nequi"
+                                       class="form-control" />
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label>Titular</label>
+
+                                <input asp-for="TitularNequi"
+                                       class="form-control" />
+
+                            </div>
+
+                        </div>
+
+                        <br />
+
+                        <h4>Daviplata</h4>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <label>Número</label>
+
+                                <input asp-for="Daviplata"
+                                       class="form-control" />
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label>Titular</label>
+
+                                <input asp-for="TitularDaviplata"
+                                       class="form-control" />
+
+                            </div>
+
+                        </div>
+
+                        <br />
+
+                        <h4>Llave</h4>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <label>Llave</label>
+
+                                <input asp-for="Llave"
+                                       class="form-control" />
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label>Titular</label>
+
+                                <input asp-for="TitularLlave"
+                                       class="form-control" />
+
+                            </div>
+
+                        </div>
+
+                        <hr />
+
+                        <button class="btn btn-success btn-lg">
+
+                            💾 Guardar Configuración
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,539 @@
+@model SistemaRifa.Models.AdminViewModel
+
+@{
+    ViewData["Title"] = "Administración";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="row">
+
+        <div class="col-lg-3 col-xl-2">
+
+            <partial name="_AdminMenu" />
+
+        </div>
+
+        <div class="col-lg-9 col-xl-10">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h2>Panel de Administración</h2>
+
+        </div>
+
+        <div class="card-body">
+        @if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+
+        @TempData["Mensaje"]
+
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert">
+        </button>
+
+    </div>
+}
+<div class="row g-2 mb-2">
+
+    <div class="col">
+        <div class="card bg-success text-white text-center shadow-sm h-100">
+            <div class="card-body py-2">
+                <div style="font-size:13px;font-weight:bold;">
+                    Disponibles
+                </div>
+
+                <div style="font-size:26px;font-weight:bold;line-height:1.1;">
+                    @Model.Disponibles
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card bg-warning text-dark text-center shadow-sm h-100">
+            <div class="card-body py-2">
+                <div style="font-size:13px;font-weight:bold;">
+                    Reservados
+                </div>
+
+                <div style="font-size:26px;font-weight:bold;line-height:1.1;">
+                    @Model.Reservados
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card bg-danger text-white text-center shadow-sm h-100">
+            <div class="card-body py-2">
+                <div style="font-size:13px;font-weight:bold;">
+                    Vendidos
+                </div>
+
+                <div style="font-size:26px;font-weight:bold;line-height:1.1;">
+                    @Model.Vendidos
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card bg-primary text-white text-center shadow-sm h-100">
+            <div class="card-body py-2">
+                <div style="font-size:13px;font-weight:bold;">
+                    Recaudado
+                </div>
+
+                <div style="font-size:20px;font-weight:bold;line-height:1.1;">
+                    $@Model.DineroRecaudado.ToString("N0")
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card bg-secondary text-white text-center shadow-sm h-100">
+            <div class="card-body py-2">
+                <div style="font-size:13px;font-weight:bold;">
+                    Pendiente
+                </div>
+
+                <div style="font-size:20px;font-weight:bold;line-height:1.1;">
+                    $@Model.DineroPendiente.ToString("N0")
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="mb-2">
+
+    <label class="fw-bold">
+
+        Avance de la rifa
+
+    </label>
+
+    <div class="progress" style="height:30px;">
+
+        <div class="progress-bar bg-success"
+             role="progressbar"
+             style="width:@Model.PorcentajeVendido%;">
+
+            @Model.PorcentajeVendido %
+
+        </div>
+
+    </div>
+
+</div>
+            <form asp-action="Guardar" method="post">
+
+                <input asp-for="Configuracion.Id" type="hidden" />
+
+<div class="row mb-2 align-items-center">
+    <div class="col-md-3">
+        <label class="fw-bold">Nombre de la Rifa</label>
+    </div>
+    <div class="col-md-9">
+        <input asp-for="Configuracion.NombreRifa" class="form-control" />
+    </div>
+</div>
+
+<div class="row mb-2 align-items-center">
+    <div class="col-md-3">
+        <label class="fw-bold">Fecha</label>
+    </div>
+    <div class="col-md-3">
+        <input asp-for="Configuracion.Fecha" class="form-control" />
+    </div>
+
+    <div class="col-md-2">
+        <label class="fw-bold">Hora</label>
+    </div>
+    <div class="col-md-4">
+        <input asp-for="Configuracion.Hora" class="form-control" />
+    </div>
+</div>
+
+<div class="row mb-2 align-items-center">
+    <div class="col-md-3">
+        <label class="fw-bold">Lotería</label>
+    </div>
+    <div class="col-md-9">
+        <input asp-for="Configuracion.Loteria" class="form-control" />
+    </div>
+</div>
+
+<hr />
+
+<div class="row mb-2 align-items-center">
+
+    <div class="col-md-2">
+        <label class="fw-bold">1° Premio</label>
+    </div>
+
+    <div class="col-md-2">
+        <input asp-for="Configuracion.Premio1"
+               class="form-control form-control-sm"
+               type="number" />
+    </div>
+
+    <div class="col-md-2">
+        <label class="fw-bold">2° Premio</label>
+    </div>
+
+    <div class="col-md-2">
+        <input asp-for="Configuracion.Premio2"
+               class="form-control form-control-sm"
+               type="number" />
+    </div>
+
+    <div class="col-md-2">
+        <label class="fw-bold">3° Premio</label>
+    </div>
+
+    <div class="col-md-2">
+        <input asp-for="Configuracion.Premio3"
+               class="form-control form-control-sm"
+               type="number" />
+    </div>
+
+</div>
+
+<div class="row mb-3 align-items-center">
+
+    <div class="col-md-2">
+        <label class="fw-bold">Valor Boleta</label>
+    </div>
+
+    <div class="col-md-2">
+        <input asp-for="Configuracion.ValorBoleta"
+               class="form-control form-control-sm"
+               type="number" />
+    </div>
+
+    <div class="col-md-3">
+        <label class="fw-bold">Tiempo Reserva</label>
+    </div>
+
+    <div class="col-md-2">
+        <input asp-for="Configuracion.TiempoReservaMinutos"
+               class="form-control form-control-sm"
+               type="number" />
+    </div>
+
+    <div class="col-md-3">
+        <small class="text-muted">
+            Minutos
+        </small>
+    </div>
+
+</div>
+
+                <div class="row">
+
+                    @for (int i = 0; i < 100; i++)
+                    {
+                        var numero = i.ToString("D2");
+                        bool vendido = Model.NumerosVendidos.Contains(numero);
+
+                        <div class="col-auto mb-1 px-1">
+
+<label class="border rounded text-center py-1 px-2">
+                                <input
+                                    type="checkbox"
+                                    name="NumerosVendidos"
+                                    value="@numero"
+                                    @(vendido ? "checked" : null) />
+
+                                <br />
+
+                                @numero
+
+                            </label>
+
+                        </div>
+                    }
+
+                </div>
+
+                <hr />
+
+                <button class="btn btn-success">
+
+                    💾 Guardar Cambios
+
+                </button>
+<hr />
+
+<div class="card border-primary mt-4">
+
+    <div class="card-header bg-primary text-white">
+
+        <h4>⚙ Estado de la Rifa</h4>
+
+    </div>
+
+    <div class="card-body">
+    
+    <div class="d-flex justify-content-between mb-2">
+
+    <a asp-controller="Configuracion"
+       asp-action="Index"
+       class="btn btn-outline-primary">
+
+        ⚙ Regresar a Configuración
+
+    </a>
+
+</div>
+
+        <div class="alert alert-success">
+
+            <h5 class="mb-0">
+                🟢 La rifa está ACTIVA
+            </h5>
+
+        </div>
+
+        <p>
+
+            Cuando finalice el sorteo podrá iniciar una nueva rifa
+            sin modificar la configuración.
+
+        </p>
+
+        <button
+            type="button"
+            class="btn btn-danger btn-lg"
+            onclick="confirmarNuevaRifa()">
+
+            🔄 Iniciar Nueva Rifa
+
+        </button>
+
+    </div>
+
+</div>
+            </form>
+
+            <hr class="mt-5" />
+
+            <h3>Administración de Reservas</h3>
+            <div class="mb-3">
+
+    <a asp-action="ExportarExcel"
+       class="btn btn-success">
+
+        📥 Exportar Excel
+
+    </a>
+
+</div>
+<form method="get" asp-action="Index" class="row mb-2">
+
+    <div class="col-md-6">
+
+        <input
+            type="text"
+            name="buscar"
+            value="@ViewBag.Buscar"
+            class="form-control"
+            placeholder="Buscar por número, nombre o celular..." />
+
+    </div>
+
+    <div class="col-md-2">
+
+        <button class="btn btn-primary w-100">
+
+            🔍 Buscar
+
+        </button>
+
+    </div>
+
+    <div class="col-md-2">
+
+        <a asp-action="Index"
+           class="btn btn-secondary w-100">
+
+            Limpiar
+
+        </a>
+
+    </div>
+
+</form>
+            <table class="table table-bordered table-striped align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Número</th>
+                        <th>Estado</th>
+                        <th>Cliente</th>
+                        <th>Celular</th>
+                        <th>Fecha</th>
+                        <th width="220">Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                @if (Model.Reservas.Any())
+                {
+                    @foreach (var reserva in Model.Reservas.OrderBy(r => r.Numero))
+                    {
+                        <tr>
+
+                            <td>
+                                <strong>@reserva.Numero</strong>
+                            </td>
+
+                            <td>
+
+                                @if (reserva.Vendido)
+                                {
+                                    <span class="badge bg-danger">
+                                        VENDIDO
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        RESERVADO
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>@reserva.Nombre</td>
+
+                            <td>@reserva.Celular</td>
+
+                            <td>
+                                @reserva.FechaReserva.ToString("dd/MM/yyyy HH:mm")
+                            </td>
+
+                            <td>
+
+                                @if (!reserva.Vendido)
+                                {
+                                    <div class="d-flex gap-2">
+
+                                        <form asp-action="MarcarComoVendido" method="post">
+
+                                            <input
+                                                type="hidden"
+                                                name="numero"
+                                                value="@reserva.Numero" />
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-success btn-sm">
+
+                                                ✔ Vender
+
+                                            </button>
+
+                                        </form>
+
+                                        <form asp-action="Liberar"
+                                              method="post"
+                                              onsubmit="return confirm('¿Desea liberar este número?');">
+
+                                            <input
+                                                type="hidden"
+                                                name="numero"
+                                                value="@reserva.Numero" />
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-danger btn-sm">
+
+                                                🔓 Liberar
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-success fw-bold">
+
+                                        ✔ Venta confirmada
+
+                                    </span>
+                                }
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+
+                        <td colspan="6" class="text-center">
+
+                            No existen reservas.
+
+                        </td>
+
+                    </tr>
+                }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+        </div>
+
+    </div>
+
+</div>
+@section Scripts{
+
+<script>
+
+function confirmarNuevaRifa(){
+
+    if(confirm(
+        "¿Está seguro de iniciar una nueva rifa?\n\n" +
+        "Se eliminarán:\n\n" +
+        "- Clientes\n" +
+        "- Reservas\n" +
+        "- Pagos\n" +
+        "- Historial\n\n" +
+        "La configuración permanecerá."
+    )){
+
+        location.href="/Admin/NuevaRifa";
+
+    }
+
+}
+
+</script>
+
+}

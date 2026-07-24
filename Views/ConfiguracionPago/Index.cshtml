@@ -1,0 +1,142 @@
+@model SistemaRifa.Models.ConfiguracionPago
+
+@{
+    ViewData["Title"] = "Configuración de Pagos";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="row">
+
+        <div class="col-lg-3 col-xl-2">
+
+            <partial name="_AdminMenu" />
+
+        </div>
+
+        <div class="col-lg-9 col-xl-10">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+
+                    <h3>💳 Configuración de Pagos</h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    @if (TempData["Mensaje"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["Mensaje"]
+                        </div>
+                    }
+
+                    <form asp-action="Guardar" method="post">
+
+                        <input asp-for="Id" type="hidden" />
+
+                        <h4 class="mb-3">🏦 Cuenta Bancaria 1</h4>
+
+                        <div class="row mb-4">
+
+                            <div class="col-md-3">
+                                <label>Banco</label>
+                                <input asp-for="Banco1" class="form-control" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label>Tipo de Cuenta</label>
+                                <input asp-for="TipoCuenta1" class="form-control" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label>Número</label>
+                                <input asp-for="Cuenta1" class="form-control" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label>Titular</label>
+                                <input asp-for="Titular1" class="form-control" />
+                            </div>
+
+                        </div>
+
+                        <hr />
+
+                        <h4 class="mb-3">🏦 Cuenta Bancaria 2</h4>
+
+                        <div class="row mb-4">
+
+                            <div class="col-md-3">
+                                <input asp-for="Banco2" class="form-control" placeholder="Banco" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <input asp-for="TipoCuenta2" class="form-control" placeholder="Tipo" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <input asp-for="Cuenta2" class="form-control" placeholder="Número" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <input asp-for="Titular2" class="form-control" placeholder="Titular" />
+                            </div>
+
+                        </div>
+
+                        <hr />
+
+                        <h4 class="mb-3">🏦 Cuenta Bancaria 3</h4>
+
+                        <div class="row mb-4">
+
+                            <div class="col-md-3">
+                                <input asp-for="Banco3" class="form-control" placeholder="Banco" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <input asp-for="TipoCuenta3" class="form-control" placeholder="Tipo" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <input asp-for="Cuenta3" class="form-control" placeholder="Número" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <input asp-for="Titular3" class="form-control" placeholder="Titular" />
+                            </div>
+
+                        </div>
+
+                        <div class="mt-4">
+
+                            <button class="btn btn-success">
+
+                                💾 Guardar Configuración
+
+                            </button>
+
+                            <a asp-controller="Admin"
+                               asp-action="Index"
+                               class="btn btn-secondary">
+
+                                ← Regresar
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

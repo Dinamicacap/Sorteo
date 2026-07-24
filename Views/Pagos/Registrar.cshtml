@@ -1,0 +1,264 @@
+@model SistemaRifa.Models.ViewModels.RegistrarPagoViewModel
+
+@{
+    ViewData["Title"] = "Registrar Pago";
+    var cliente = ViewBag.Cliente as SistemaRifa.Models.Cliente;
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h3>💰 Registrar Pago</h3>
+        </div>
+
+        <div class="card-body">
+
+            <h4>@cliente?.Nombre</h4>
+
+            <p>
+                <strong>📱 Celular:</strong> @cliente?.Celular
+            </p>
+
+            <form asp-action="Registrar" method="post">
+
+                <input asp-for="ClienteId" type="hidden" />
+            <input asp-for="ValorBoleta" type="hidden" id="valorBoleta" />
+
+  <div class="alert alert-warning">
+Valor boleta = @Model.ValorBoleta
+</div>
+
+                @for (int i = 0; i < Model.TodasLasReservas.Count; i++)
+                {
+                    <input type="hidden" asp-for="TodasLasReservas[i]" />
+                }
+
+                <div class="mb-3">
+
+                    <button type="button"
+                            class="btn btn-success btn-sm"
+                            id="btnTodos">
+                        ☑ Seleccionar todos
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-secondary btn-sm"
+                            id="btnNinguno">
+                        ☐ Deseleccionar todos
+                    </button>
+
+                </div>
+
+                <h5 class="mb-3">
+                    Seleccione las boletas pagadas
+                </h5>
+
+                <table class="table table-bordered">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th width="70">Pago</th>
+                            <th>Número</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    @foreach (var reserva in Model.Reservas)
+                    {
+                        <tr>
+
+                            <td class="text-center">
+
+                                <input
+                                    class="chkPago"
+                                    type="checkbox"
+                                    name="ReservasSeleccionadas"
+                                    value="@reserva.Id" />
+
+                            </td>
+
+                            <td>
+
+                                <strong>@reserva.Numero</strong>
+
+                            </td>
+
+                            <td>
+
+                                @if (reserva.Estado == "Pagado")
+                                {
+                                    <span class="badge bg-success">
+                                        Pagado
+                                    </span>
+                                }
+                                else if (reserva.Estado == "Reservado")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Reservado
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Liberado
+                                    </span>
+                                }
+
+                            </td>
+
+                        </tr>
+                    }
+
+                    </tbody>
+
+                </table>
+
+                <hr />
+
+                <div class="mb-3">
+
+                    <label asp-for="Valor" class="form-label">
+                        Valor del pago
+                    </label>
+
+                    <input asp-for="Valor"
+       id="Valor"
+       class="form-control fw-bold fs-5"
+       type="number"
+       step="1"
+       readonly />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="MedioPago" class="form-label">
+                        Medio de pago
+                    </label>
+
+                    <select asp-for="MedioPago"
+                            class="form-select">
+
+                        <option value="">Seleccione...</option>
+
+                        <option>Nequi</option>
+                        <option>Daviplata</option>
+                        <option>Llave Bancolombia</option>
+                        <option>Llave Davivienda</option>
+                        <option>Transferencia Bancaria</option>
+                        <option>Efectivo</option>
+                        <option>Otro</option>
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Referencia"
+                           class="form-label">
+
+                        Referencia / Comprobante
+
+                    </label>
+
+                    <input asp-for="Referencia"
+                           class="form-control"
+                           placeholder="Ej: 87456321" />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Observacion"
+                           class="form-label">
+
+                        Observación
+
+                    </label>
+
+                    <textarea asp-for="Observacion"
+                              class="form-control"
+                              rows="3"></textarea>
+
+                </div>
+
+                <button class="btn btn-success">
+                    💾 Registrar Pago
+                </button>
+
+                <a asp-controller="Clientes"
+                   asp-action="Historial"
+                   asp-route-id="@cliente?.Id"
+                   class="btn btn-secondary">
+
+                    Cancelar
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts{
+
+    <partial name="_ValidationScriptsPartial" />
+
+<script>
+
+const valorBoleta=parseFloat(document.getElementById("valorBoleta").value);
+
+const txtValor=document.getElementById("Valor");
+
+const checks=document.querySelectorAll(".chkPago");
+
+function calcular(){
+
+let total=0;
+
+checks.forEach(c=>{
+
+if(c.checked)
+total+=valorBoleta;
+
+});
+
+txtValor.value=parseInt(total);
+
+}
+
+checks.forEach(c=>{
+
+c.addEventListener("change",calcular);
+
+});
+
+document.getElementById("btnTodos").onclick=function(){
+
+checks.forEach(c=>c.checked=true);
+
+calcular();
+
+};
+
+document.getElementById("btnNinguno").onclick=function(){
+
+checks.forEach(c=>c.checked=false);
+
+calcular();
+
+};
+
+calcular();
+
+</script>
+
+}

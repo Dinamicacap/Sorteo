@@ -1,0 +1,142 @@
+@model List<SistemaRifa.Models.Ganador>
+
+@{
+    ViewData["Title"] = "Sorteo";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h3>🏆 Sorteo Oficial</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="fw-bold">
+                        Número ganador (4 cifras)
+                    </label>
+
+                    <input
+                        type="text"
+                        maxlength="4"
+                        class="form-control"
+                        id="numeroLoteria"
+                        placeholder="Ej: 5827" />
+
+                </div>
+
+                <div class="col-md-6 d-flex align-items-end">
+
+                    <button
+                        class="btn btn-primary"
+                        id="btnBuscarGanadores">
+
+                        🔍 Buscar Ganadores
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div id="resultadoGanadores">
+
+                <div class="alert alert-secondary">
+
+                    Digite el número ganador de la lotería y presione
+                    <strong>Buscar Ganadores</strong>.
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between">
+
+                <a asp-controller="Admin"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+
+                    ← Regresar
+
+                </a>
+
+                <button
+                    class="btn btn-success"
+                    id="btnGuardarSorteo"
+                    disabled>
+
+                    💾 Guardar Sorteo
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<h4 class="mt-5">
+    Historial de Ganadores
+</h4>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Fecha</th>
+            <th>Premio</th>
+            <th>Número</th>
+            <th>Ganador</th>
+            <th>Celular</th>
+            <th>Valor</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+@foreach(var item in Model)
+{
+    <tr>
+
+        <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+
+        <td>@item.Premio</td>
+
+        <td>@item.Numero</td>
+
+        <td>@item.Nombre</td>
+
+        <td>@item.Celular</td>
+
+        <td>$@item.ValorPremio.ToString("N0")</td>
+
+    </tr>
+}
+
+    </tbody>
+
+</table>
+
+@section Scripts{
+
+<script src="~/js/sorteo.js"></script>
+
+}

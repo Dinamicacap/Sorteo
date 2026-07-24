@@ -1,0 +1,247 @@
+@model SistemaRifa.Models.Configuracion
+
+@{
+    ViewData["Title"] = "Configuración";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+    <div class="d-flex justify-content-between align-items-center">
+
+        <h3 class="mb-0">
+            ⚙ Configuración de la Rifa
+        </h3>
+
+        <a asp-controller="Admin"
+   asp-action="Index"
+   class="btn btn-light">
+
+    🏠 Panel de Administración
+
+</a>
+
+    </div>
+
+</div>
+
+        <div class="card-body">
+
+            @if (TempData["Mensaje"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["Mensaje"]
+                </div>
+            }
+
+            <form asp-action="Guardar" method="post">
+
+                <input asp-for="Id" type="hidden"/>
+
+                <div class="row mb-3">
+
+    <div class="col-md-3 fw-bold">
+        Nombre Rifa
+    </div>
+
+    <div class="col-md-9">
+        <input asp-for="NombreRifa" class="form-control"/>
+    </div>
+
+</div>
+
+<div class="row mb-3">
+
+    <div class="col-md-2 fw-bold">
+        Fecha
+    </div>
+
+    <div class="col-md-2">
+        <input asp-for="Fecha" class="form-control"/>
+    </div>
+
+    <div class="col-md-2 fw-bold">
+        Hora
+    </div>
+
+    <div class="col-md-2">
+        <input asp-for="Hora" class="form-control"/>
+    </div>
+
+    <div class="col-md-1 fw-bold">
+        Lotería
+    </div>
+
+    <div class="col-md-3">
+        <input asp-for="Loteria" class="form-control"/>
+    </div>
+
+</div>
+
+              <hr />
+
+<h5 class="mb-3">🎁 Datos de la Rifa</h5>
+
+<div class="row mb-3">
+
+    <div class="col-md-2 fw-bold">
+        Premio 1
+    </div>
+
+    <div class="col-md-2">
+        <input asp-for="Premio1" class="form-control"/>
+    </div>
+
+    <div class="col-md-2 fw-bold">
+        Premio 2
+    </div>
+
+    <div class="col-md-2">
+        <input asp-for="Premio2" class="form-control"/>
+    </div>
+
+    <div class="col-md-2 fw-bold">
+        Premio 3
+    </div>
+
+    <div class="col-md-2">
+        <input asp-for="Premio3" class="form-control"/>
+    </div>
+
+</div>
+
+<div class="row mb-3">
+
+    <div class="col-md-3 fw-bold">
+        Valor Boleta
+    </div>
+
+    <div class="col-md-3">
+        <input asp-for="ValorBoleta" class="form-control"/>
+    </div>
+
+    <div class="col-md-3 fw-bold">
+        Tiempo Reserva
+    </div>
+
+    <div class="col-md-3">
+        <input asp-for="TiempoReservaMinutos" class="form-control"/>
+    </div>
+
+</div>
+
+<hr />
+
+<hr />
+
+<h5 class="mb-3">💳 Medios de Pago</h5>
+
+<table class="table table-bordered table-striped align-middle">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th style="width:20%">Medio</th>
+
+            <th style="width:40%">Número</th>
+
+            <th style="width:40%">Titular</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr>
+
+            <td>
+                <input asp-for="MedioPago1" class="form-control" />
+            </td>
+
+            <td>
+                <input asp-for="Cuenta1" class="form-control" />
+            </td>
+
+            <td>
+                <input asp-for="Titular1" class="form-control" />
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>
+                <input asp-for="MedioPago2" class="form-control" />
+            </td>
+
+            <td>
+                <input asp-for="Cuenta2" class="form-control" />
+            </td>
+
+            <td>
+                <input asp-for="Titular2" class="form-control" />
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>
+                <input asp-for="MedioPago3" class="form-control" />
+            </td>
+
+            <td>
+                <input asp-for="Cuenta3" class="form-control" />
+            </td>
+
+            <td>
+                <input asp-for="Titular3" class="form-control" />
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>
+                <input asp-for="MedioPago4" class="form-control" />
+            </td>
+
+            <td>
+                <input asp-for="Cuenta4" class="form-control" />
+            </td>
+
+            <td>
+                <input asp-for="Titular4" class="form-control" />
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+<hr />
+                <hr />
+
+                <div class="text-center mt-4">
+
+    <button class="btn btn-success btn-lg px-5">
+
+        💾 Guardar Configuración
+
+    </button>
+
+</div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

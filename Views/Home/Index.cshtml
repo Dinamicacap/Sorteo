@@ -1,0 +1,305 @@
+﻿@model SistemaRifa.Models.Configuracion
+
+@{
+    ViewData["Title"] = "Gran Rifa";
+
+    var vendidos = ViewBag.NumerosVendidos as List<string> ?? new List<string>();
+
+    var reservados = ViewBag.NumerosReservados as List<string> ?? new List<string>();
+}
+
+<div class="container-fluid fondo py-4">
+
+    <div class="banner-rifa">
+
+        <div class="text-center mb-4">
+            <h1 class="titulo">🎉 @Model.NombreRifa 🎉</h1>
+            <p class="subtitulo">¡Tu suerte puede cambiar tu vida!</p>
+        </div>
+
+        <div class="fila-info">
+
+            <div class="dato">
+                <span>📅 FECHA</span>
+                <strong>@Model.Fecha</strong>
+            </div>
+
+            <div class="dato">
+                <span>🕒 HORA</span>
+                <strong>@Model.Hora</strong>
+            </div>
+
+            <div class="dato">
+                <span>🎰 LOTERÍA</span>
+                <strong>@Model.Loteria</strong>
+            </div>
+
+        </div>
+
+        <div class="fila-premios">
+
+            <div class="premio oro">
+                <div class="icono">🥇</div>
+                <h4>PRIMER PREMIO</h4>
+                <h2>$@Model.Premio1.ToString("N0")</h2>
+            </div>
+
+            <div class="premio plata">
+                <div class="icono">🥈</div>
+                <h4>SEGUNDO PREMIO</h4>
+                <h2>$@Model.Premio2.ToString("N0")</h2>
+            </div>
+
+            <div class="premio bronce">
+                <div class="icono">🥉</div>
+                <h4>TERCER PREMIO</h4>
+                <h2>$@Model.Premio3.ToString("N0")</h2>
+            </div>
+
+        </div>
+
+        <div class="boleta">
+
+            <h5>VALOR DE LA BOLETA</h5>
+
+            <h1 id="valorBoleta">
+                $@Model.ValorBoleta.ToString("N0")
+            </h1>
+
+        </div>
+
+    </div>
+
+    <div class="panel-numeros">
+
+        <h3 class="text-center">
+            Seleccione sus números
+        </h3>
+
+        <div class="estadisticas">
+
+            <div>
+                Seleccionados:
+                <strong id="cantidadSeleccionados">0</strong>
+            </div>
+
+            <div>
+                Total:
+                <strong id="valorTotal">$0</strong>
+            </div>
+
+        </div>
+
+        <div class="numeros-grid">
+
+            @for (int i = 0; i < 100; i++)
+            {
+                var numero = i.ToString("D2");
+
+                if (vendidos.Contains(numero))
+                {
+                    continue;
+                }
+
+                var clase = "numero-btn";
+                var bloqueado = false;
+
+                if (reservados.Contains(numero))
+                {
+                    clase += " reservado";
+                    bloqueado = true;
+                }
+
+                <button
+                    type="button"
+                    class="@clase"
+                    data-numero="@numero"
+                    disabled="@(bloqueado ? "disabled" : null)">
+
+                    @numero
+
+                </button>
+            }
+
+        </div>
+
+        <div class="acciones">
+
+            <button
+                type="button"
+                class="btn btn-secondary"
+                id="btnLimpiar">
+
+                🗑 Limpiar
+
+            </button>
+
+            <div class="dropdown-azar">
+
+                <button
+                    type="button"
+                    class="btn btn-warning">
+
+                    🎲 Elegir por azar ▼
+
+                </button>
+
+                <div class="menu-azar">
+
+                    <button type="button" id="btnAzar1">
+                        🎲 1 número
+                    </button>
+
+                    <button type="button" id="btnAzar2">
+                        🎲 2 números
+                    </button>
+
+                    <button type="button" id="btnAzar3">
+                        🎲 3 números
+                    </button>
+
+                    <button type="button" id="btnAzar5">
+                        🎲 5 números
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="buscar-numero">
+
+                <input
+                    type="text"
+                    id="txtBuscarNumero"
+                    maxlength="2"
+                    placeholder="Ej: 07"
+                    class="form-control">
+
+                <button
+                    class="btn btn-primary"
+                    id="btnBuscarNumero">
+
+                    Buscar
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="seleccion">
+
+            <h4>Tus números</h4>
+
+            <div id="listaNumeros">
+                Ninguno seleccionado
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <button
+                type="button"
+                class="btn btn-success btn-lg"
+                id="btnReservar">
+
+                📲 Reservar números
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal fade" id="modalReserva" tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-success text-white">
+
+                <h5 class="modal-title">
+                    Reservar números
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label>Nombre</label>
+
+                    <input
+                        type="text"
+                        id="nombreCliente"
+                        class="form-control">
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Celular</label>
+
+                    <input
+                        type="text"
+                        id="celularCliente"
+                        class="form-control">
+
+                </div>
+
+                <hr>
+
+                <strong>Números seleccionados</strong>
+
+                <div id="modalNumeros" class="mt-2"></div>
+
+                <br>
+
+                <strong>Total:</strong>
+
+                <span id="modalTotal"></span>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+                <button
+                    class="btn btn-success"
+                    id="btnEnviarWhatsapp">
+
+                    📲 Enviar por WhatsApp
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts{
+
+    <script src="~/js/rifa.js"></script>
+
+}

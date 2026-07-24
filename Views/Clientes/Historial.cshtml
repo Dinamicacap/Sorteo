@@ -1,0 +1,176 @@
+@model List<SistemaRifa.Models.Reserva>
+
+@{
+    ViewData["Title"] = "Historial del Cliente";
+
+    var cliente = ViewBag.Cliente as SistemaRifa.Models.Cliente;
+
+    int pagados = Model.Count(r => r.Estado == "Pagado");
+    int reservados = Model.Count(r => r.Estado == "Reservado");
+    int liberados = Model.Count(r => r.Estado == "Liberado");
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="row">
+
+        <div class="col-lg-3 col-xl-2">
+
+            <partial name="_AdminMenu" />
+
+        </div>
+
+        <div class="col-lg-9 col-xl-10">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h2>👤 Historial del Cliente</h2>
+
+                </div>
+
+                <div class="card-body">
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary mb-4">
+
+                        ← Regresar a Clientes
+
+                    </a>
+
+                    <a asp-controller="Pagos"
+                       asp-action="Registrar"
+                       asp-route-clienteId="@cliente?.Id"
+                       class="btn btn-success mb-4 ms-2">
+
+                        💰 Registrar Pago
+
+                    </a>
+
+                    <div class="row mb-4">
+
+                        <div class="col-md-6">
+
+                            <h4>@cliente?.Nombre</h4>
+
+                            <p>
+                                <strong>📱 Celular:</strong>
+                                @cliente?.Celular
+                            </p>
+
+                            <p>
+                                <strong>📅 Registro:</strong>
+                                @cliente?.FechaRegistro.ToString("dd/MM/yyyy HH:mm")
+                            </p>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="alert alert-info">
+
+                                <h5>Resumen</h5>
+
+                                <p>Total números: <strong>@Model.Count</strong></p>
+
+                                <p>✅ Pagados: <strong>@pagados</strong></p>
+
+                                <p>⏳ Reservados: <strong>@reservados</strong></p>
+
+                                <p>🔓 Liberados: <strong>@liberados</strong></p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    @if (Model.Any())
+                    {
+
+                        <table class="table table-bordered table-hover">
+
+                            <thead class="table-dark">
+
+                                <tr>
+
+                                    <th>Número</th>
+
+                                    <th>Estado</th>
+
+                                    <th>Fecha</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var reserva in Model)
+                                {
+                                    <tr>
+
+                                        <td>
+
+                                            <strong>@reserva.Numero</strong>
+
+                                        </td>
+
+                                        <td>
+
+                                            @if (reserva.Estado == "Pagado")
+                                            {
+                                                <span class="badge bg-success">
+                                                    ✅ Pagado
+                                                </span>
+                                            }
+                                            else if (reserva.Estado == "Liberado")
+                                            {
+                                                <span class="badge bg-secondary">
+                                                    🔓 Liberado
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning text-dark">
+                                                    ⏳ Reservado
+                                                </span>
+                                            }
+
+                                        </td>
+
+                                        <td>
+
+                                            @reserva.FechaReserva.ToString("dd/MM/yyyy HH:mm")
+
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    }
+                    else
+                    {
+
+                        <div class="alert alert-warning">
+
+                            Este cliente aún no tiene reservas.
+
+                        </div>
+
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

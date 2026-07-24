@@ -1,0 +1,110 @@
+@model SistemaRifa.Models.Cliente
+
+@{
+    ViewData["Title"] = "Editar Cliente";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="row">
+
+        <div class="col-lg-3 col-xl-2">
+
+            <partial name="_AdminMenu" />
+
+        </div>
+
+        <div class="col-lg-9 col-xl-10">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-warning">
+
+                    <h2>✏ Editar Cliente</h2>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Editar" method="post">
+
+                        <input asp-for="Id" type="hidden" />
+
+                        <div class="mb-3">
+
+                            <label asp-for="Nombre" class="form-label">
+                                Nombre
+                            </label>
+
+                            <input asp-for="Nombre"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Nombre"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Celular"
+                                   class="form-label">
+
+                                Celular
+
+                            </label>
+
+                            <input asp-for="Celular"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Celular"
+                                  class="text-danger"></span>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+
+                                Fecha Registro
+
+                            </label>
+
+                            <input class="form-control"
+                                   value="@Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")"
+                                   readonly />
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success">
+
+                            💾 Guardar Cambios
+
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary">
+
+                            ← Cancelar
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts{
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

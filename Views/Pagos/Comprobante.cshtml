@@ -1,0 +1,223 @@
+@using System.Web
+
+@{
+    ViewData["Title"] = "Comprobante de Pago";
+
+    var mensaje =
+$@"🎉 *GRAN RIFA*
+
+Hola {ViewBag.Cliente}.
+
+Hemos recibido correctamente tu pago.
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+👤 Cliente:
+{ViewBag.Cliente}
+
+📱 Celular:
+{ViewBag.Celular}
+
+🎟 Números:
+{ViewBag.Numeros}
+
+💰 Valor:
+{ViewBag.Valor}
+
+💳 Medio:
+{ViewBag.MedioPago}
+
+🧾 Referencia:
+{ViewBag.Referencia}
+
+📅 Fecha:
+{ViewBag.Fecha}
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+🍀 ¡Muchas gracias por participar!
+
+Te deseamos mucha suerte.";
+
+    var mensajeCodificado = Uri.EscapeDataString(mensaje);
+
+    var telefono = ViewBag.Celular.ToString()
+        .Replace(" ", "")
+        .Replace("-", "");
+
+    if (!telefono.StartsWith("57"))
+    {
+        telefono = "57" + telefono;
+    }
+
+    var urlWhatsapp = $"https://wa.me/{telefono}?text={mensajeCodificado}";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h2>✅ Pago registrado correctamente</h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-success">
+
+                El pago fue registrado correctamente.
+
+            </div>
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th width="220">Cliente</th>
+                    <td>@ViewBag.Cliente</td>
+                </tr>
+
+                <tr>
+                    <th>Celular</th>
+                    <td>@ViewBag.Celular</td>
+                </tr>
+
+                <tr>
+                    <th>Números pagados</th>
+                    <td>@ViewBag.Numeros</td>
+                </tr>
+
+                <tr>
+                    <th>Valor</th>
+                    <td>@ViewBag.Valor</td>
+                </tr>
+
+                <tr>
+                    <th>Medio de pago</th>
+                    <td>@ViewBag.MedioPago</td>
+                </tr>
+
+                <tr>
+                    <th>Referencia</th>
+                    <td>@ViewBag.Referencia</td>
+                </tr>
+
+                <tr>
+                    <th>Fecha</th>
+                    <td>@ViewBag.Fecha</td>
+                </tr>
+
+            </table>
+
+            <hr />
+
+            <h4 class="mb-3">
+                📨 Mensaje para el cliente
+            </h4>
+
+            <textarea id="mensajeWhatsapp"
+                      class="form-control"
+                      rows="18"
+                      readonly>@mensaje</textarea>
+
+            <br />
+
+            <div class="d-flex gap-2 flex-wrap">
+
+                <button type="button"
+                        class="btn btn-dark"
+                        onclick="copiarMensaje()">
+
+                    📋 Copiar mensaje
+
+                </button>
+
+                <a href="@urlWhatsapp"
+                   target="_blank"
+                   class="btn btn-success">
+
+                    📲 Abrir WhatsApp
+
+                </a>
+
+                <button class="btn btn-primary"
+                        onclick="window.print()">
+
+                    🖨 Imprimir
+
+                </button>
+
+                <a asp-controller="Clientes"
+                   asp-action="Historial"
+                   asp-route-id="@ViewBag.ClienteId"
+                   class="btn btn-secondary">
+
+                    👤 Volver al historial
+
+                </a>
+
+            </div>
+
+            <div class="mt-3">
+
+                <span id="copiado"
+                      class="alert alert-success"
+                      style="display:none;">
+
+                    ✅ El mensaje fue copiado al portapapeles.
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts{
+
+<script>
+
+async function copiarMensaje(){
+
+    const texto=document.getElementById("mensajeWhatsapp").value;
+
+    try{
+
+        await navigator.clipboard.writeText(texto);
+
+        document.getElementById("copiado").style.display="inline-block";
+
+        setTimeout(function(){
+
+            document.getElementById("copiado").style.display="none";
+
+        },2500);
+
+    }
+    catch{
+
+        const area=document.getElementById("mensajeWhatsapp");
+
+        area.select();
+
+        document.execCommand("copy");
+
+        document.getElementById("copiado").style.display="inline-block";
+
+        setTimeout(function(){
+
+            document.getElementById("copiado").style.display="none";
+
+        },2500);
+
+    }
+
+}
+
+</script>
+
+}
